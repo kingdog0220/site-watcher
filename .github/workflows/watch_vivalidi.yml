@@ -12,7 +12,7 @@ jobs:
   watch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Set date keys
         run: |
@@ -21,7 +21,7 @@ jobs:
           echo "CUTOFF_DATE=$(date -u -d '10 days ago' +'%Y-%m-%d')" >> $GITHUB_ENV
       
       - name: Restore previous schedule cache
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: prev
           key: schedule-prev-${{ env.YESTERDAY }}
@@ -47,7 +47,7 @@ jobs:
 
       - name: Save schedule cache
         if: always()
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: prev
           key: schedule-prev-${{ env.TODAY }}
@@ -65,4 +65,3 @@ jobs:
           done
         env:
           GH_TOKEN: ${{ github.token }}
-          
