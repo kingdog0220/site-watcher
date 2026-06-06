@@ -26,7 +26,7 @@ sed -n '/<div class="column w50 w100-mobile">/,/<\/div><\/div><\/div>/p' full.ht
 echo "===== DEBUG: current_urls.txt ====="
 nl -ba current_urls.txt || echo "(current_urls.txt is empty)"
 
-changed=false
+CHANGED=false
 
 if [ -f "$STATE_FILE" ]; then
   echo "===== DEBUG: prev/urls.txt ====="
@@ -34,16 +34,16 @@ if [ -f "$STATE_FILE" ]; then
   
   if ! diff "$STATE_FILE" current_urls.txt > /dev/null; then
     echo "DEBUG: diff detected"
-    changed=true
+    CHANGED=true
   fi
 else
   # 初回実行
   echo "DEBUG: prev/urls.txt does NOT exist (first run)"
-  changed=true
+  CHANGED=true
 fi
 
 # 状態保存（次回比較用）
 mv current_urls.txt "$STATE_FILE"
 
 # GitHub Actions 出力
-echo "changed=$changed" >> "$GITHUB_OUTPUT"
+echo "changed=$CHANGED" >> "$GITHUB_OUTPUT"
