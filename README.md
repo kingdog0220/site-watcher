@@ -19,7 +19,7 @@ GitHub Actions を使用してウェブサイトの定期的な監視と更新�
 .
 ├── .github/
 │   └── workflows/
-│       ├── watch_vivalidi.yml       # Vivaldi ブログ監視ワークフロー
+│       ├── watch_vivaldi.yml       # Vivaldi ブログ監視ワークフロー
 │       └── test_notify.yml          # 通知テストワークフロー
 ├── scripts/
 │   └── watch_vivaldi.sh             # Vivaldi ブログ監視スクリプト
@@ -28,7 +28,7 @@ GitHub Actions を使用してウェブサイトの定期的な監視と更新�
 
 ## ワークフロー説明
 
-### `watch_vivalidi.yml`
+### `watch_vivaldi.yml`
 Vivaldi ブログの最新記事更新を監視するワークフロー
 
 **スケジュール**
